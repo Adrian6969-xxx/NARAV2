@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoLand — Learn, Speak & Shine ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['"Fredoka One"', 'cursive'],
+                        body: ['Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-body bg-gradient-to-br from-[#E8F0FE] via-[#F0E6F6] to-[#E6F6EE] dark:from-[#0F0C29] dark:via-[#1A1335] dark:to-[#0D1B2A] text-gray-700 dark:text-gray-100 transition-colors duration-700 overflow-x-hidden">
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Welcome Overlay -->
+    <div id="welcomeOverlay" class="fixed inset-0 z-[100] flex items-center justify-center bg-gradient-to-br from-[#E8F0FE] via-[#F0E6F6] to-[#E6F6EE] dark:from-[#0F0C29] dark:via-[#1A1335] dark:to-[#0D1B2A] transition-all duration-1000">
+        <div class="text-center px-6">
+            <div class="mascot-float mb-6 inline-block">
+                <svg viewBox="0 0 200 230" class="w-40 h-44 md:w-52 md:h-56 mx-auto drop-shadow-2xl">
+                    <defs>
+                        <linearGradient id="mascotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#A8D8EA"/>
+                            <stop offset="100%" style="stop-color:#C3AED6"/>
+                        </linearGradient>
+                        <linearGradient id="earInner" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FFD3B6"/>
+                            <stop offset="100%" style="stop-color:#FFB5A7"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="45" cy="72" r="22" fill="url(#mascotGrad)"/>
+                    <circle cx="45" cy="72" r="13" fill="url(#earInner)"/>
+                    <circle cx="155" cy="72" r="22" fill="url(#mascotGrad)"/>
+                    <circle cx="155" cy="72" r="13" fill="url(#earInner)"/>
+                    <circle cx="100" cy="128" r="72" fill="url(#mascotGrad)"/>
+                    <ellipse cx="76" cy="116" rx="16" ry="18" fill="white"/>
+                    <ellipse cx="124" cy="116" rx="16" ry="18" fill="white"/>
+                    <circle cx="79" cy="119" r="9" fill="#2D3748" class="mascot-pupil-l"/>
+                    <circle cx="127" cy="119" r="9" fill="#2D3748" class="mascot-pupil-r"/>
+                    <circle cx="82" cy="114" r="3.5" fill="white"/>
+                    <circle cx="130" cy="114" r="3.5" fill="white"/>
+                    <circle cx="76" cy="121" r="1.5" fill="white" opacity="0.7"/>
+                    <circle cx="124" cy="121" r="1.5" fill="white" opacity="0.7"/>
+                    <ellipse cx="58" cy="138" rx="12" ry="7" fill="#FFB5A7" opacity="0.5"/>
+                    <ellipse cx="142" cy="138" rx="12" ry="7" fill="#FFB5A7" opacity="0.5"/>
+                    <path d="M88 144 Q100 158 112 144" stroke="#2D3748" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <polygon points="100,18 104,32 118,32 107,40 111,54 100,46 89,54 93,40 82,32 96,32" fill="#FFE066" class="mascot-star"/>
+                </svg>
+            </div>
+            <h1 class="font-heading text-4xl md:text-6xl bg-gradient-to-r from-[#7C9CFF] via-[#B794F6] to-[#68D8A6] bg-clip-text text-transparent mb-3">Welcome to EchoLand</h1>
+            <p class="text-lg md:text-xl text-gray-500 dark:text-gray-300 mb-8 max-w-md mx-auto">A magical place where every voice shines ✨</p>
+            <button id="enterBtn" class="glass-btn px-10 py-4 text-lg font-bold rounded-full bg-gradient-to-r from-[#7C9CFF] to-[#B794F6] text-white shadow-lg shadow-purple-300/40 dark:shadow-purple-900/40 hover:shadow-xl hover:scale-105 transition-all duration-300">
+                ✨ Tap to Begin
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <a href="#hero" class="flex items-center gap-2 group">
+                    <span class="text-2xl">✨</span>
+                    <span class="font-heading text-xl md:text-2xl bg-gradient-to-r from-[#7C9CFF] to-[#B794F6] bg-clip-text text-transparent group-hover:from-[#B794F6] group-hover:to-[#68D8A6] transition-all duration-500">EchoLand</span>
+                </a>
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#signlanguage" class="nav-link">Sign Language</a>
+                    <a href="#express" class="nav-link">Express</a>
+                    <a href="#stories" class="nav-link">Stories</a>
+                </div>
+                <div class="flex items-center gap-2 md:gap-3">
+                    <button id="musicToggle" class="p-2.5 rounded-full glass-icon-btn transition-all duration-300" aria-label="Toggle music">
+                        <i data-lucide="volume-x" class="w-5 h-5"></i>
+                    </button>
+                    <button id="darkModeToggle" class="p-2.5 rounded-full glass-icon-btn transition-all duration-300" aria-label="Toggle dark mode">
+                        <i data-lucide="moon" class="w-5 h-5"></i>
+                    </button>
+                    <button id="mobileMenuBtn" class="md:hidden p-2.5 rounded-full glass-icon-btn transition-all duration-300" aria-label="Menu">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-[60] pointer-events-none opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" id="mobileMenuOverlay"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-72 glass-card-heavy p-8 flex flex-col transform translate-x-full transition-transform duration-500" id="mobileMenuPanel">
+            <button id="mobileMenuClose" class="self-end p-2 rounded-full glass-icon-btn mb-8">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div class="flex flex-col gap-4">
+                <a href="#features" class="mobile-nav-link">🌟 Features</a>
+                <a href="#signlanguage" class="mobile-nav-link">🤟 Sign Language</a>
+                <a href="#express" class="mobile-nav-link">💬 Express</a>
+                <a href="#stories" class="mobile-nav-link">📖 Stories</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 pb-12 px-4 overflow-hidden">
+            <div class="hero-glow"></div>
+            <div class="relative z-10 text-center max-w-4xl mx-auto">
+                <div class="mascot-float mb-4 inline-block">
+                    <svg viewBox="0 0 200 230" class="w-36 h-40 md:w-48 md:h-52 mx-auto drop-shadow-2xl">
+                        <defs>
+                            <linearGradient id="mascotGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#A8D8EA"/>
+                                <stop offset="100%" style="stop-color:#C3AED6"/>
+                            </linearGradient>
+                            <linearGradient id="earInner2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#FFD3B6"/>
+                                <stop offset="100%" style="stop-color:#FFB5A7"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="45" cy="72" r="22" fill="url(#mascotGrad2)"/>
+                        <circle cx="45" cy="72" r="13" fill="url(#earInner2)"/>
+                        <circle cx="155" cy="72" r="22" fill="url(#mascotGrad2)"/>
+                        <circle cx="155" cy="72" r="13" fill="url(#earInner2)"/>
+                        <circle cx="100" cy="128" r="72" fill="url(#mascotGrad2)"/>
+                        <ellipse cx="76" cy="116" rx="16" ry="18" fill="white"/>
+                        <ellipse cx="124" cy="116" rx="16" ry="18" fill="white"/>
+                        <circle cx="79" cy="119" r="9" fill="#2D3748" class="mascot-pupil-l"/>
+                        <circle cx="127" cy="119" r="9" fill="#2D3748" class="mascot-pupil-r"/>
+                        <circle cx="82" cy="114" r="3.5" fill="white"/>
+                        <circle cx="130" cy="114" r="3.5" fill="white"/>
+                        <ellipse cx="58" cy="138" rx="12" ry="7" fill="#FFB5A7" opacity="0.5"/>
+                        <ellipse cx="142" cy="138" rx="12" ry="7" fill="#FFB5A7" opacity="0.5"/>
+                        <path d="M88 144 Q100 158 112 144" stroke="#2D3748" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <polygon points="100,18 104,32 118,32 107,40 111,54 100,46 89,54 93,40 82,32 96,32" fill="#FFE067" class="mascot-star"/>
+                    </svg>
+                </div>
+                <div class="mb-2">
+                    <span class="inline-block px-4 py-1.5 rounded-full text-sm font-bold glass-badge text-[#7C9CFF] dark:text-[#A8D8EA] mb-3">👋 Echo says hello!</span>
+                </div>
+                <h1 class="font-heading text-4xl sm:text-5xl md:text-7xl mb-4 leading-tight">
+                    <span class="bg-gradient-to-r from-[#7C9CFF] via-[#B794F6] to-[#68D8A6] bg-clip-text text-transparent">Learn, Speak</span><br>
+                    <span class="bg-gradient-to-r from-[#FFB5A7] via-[#FFE066] to-[#A8E6CF] bg-clip-text text-transparent">& Shine!</span>
+                </h1>
+                <p class="text-base md:text-xl text-gray-500 dark:text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+                    A magical world where every child can learn to communicate, express feelings, and discover the joy of visual storytelling. 🌟
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#signlanguage" class="glass-btn-primary group flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#7C9CFF] to-[#B794F6] text-white font-bold text-lg shadow-lg shadow-purple-300/30 dark:shadow-purple-900/40 hover:shadow-xl hover:scale-[1.03] transition-all duration-300">
+                        <span>🤟</span> Learn Sign Language
+                    </a>
+                    <a href="#express" class="glass-btn-secondary flex items-center gap-3 px-8 py-4 rounded-2xl glass-card text-gray-700 dark:text-gray-100 font-bold text-lg hover:scale-[1.03] transition-all duration-300">
+                        <span>💬</span> Speak & Express
+                    </a>
+                </div>
+                <div class="mt-12 flex items-center justify-center gap-8 text-sm text-gray-400 dark:text-gray-500">
+                    <div class="flex items-center gap-2"><span class="text-[#68D8A6]">●</span> Safe</div>
+                    <div class="flex items-center gap-2"><span class="text-[#7C9CFF]">●</span> Inclusive</div>
+                    <div class="flex items-center gap-2"><span class="text-[#FFE066]">●</span> Fun</div>
+                </div>
+            </div>
+            <!-- Floating Decorations -->
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+            <div class="floating-shape shape-4"></div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="relative py-20 md:py-28 px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-14 reveal-up">
+                    <span class="inline-block px-4 py-1.5 rounded-full text-sm font-bold glass-badge text-[#68D8A6] dark:text-[#A8E6CF] mb-3">🌟 Discover</span>
+                    <h2 class="font-heading text-3xl md:text-5xl bg-gradient-to-r from-[#7C9CFF] to-[#B794F6] bg-clip-text text-transparent mb-3">Magical Features</h2>
+                    <p class="text-gray-500 dark:text-gray-400 max-w-lg mx-auto">Everything your child needs to learn, grow, and shine in a safe digital world</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+                    <!-- Feature 1 -->
+                    <div class="feature-card glass-card p-6 rounded-3xl reveal-up group hover:scale-[1.03] transition-all duration-400 cursor-pointer" style="--accent: #7C9CFF;">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#7C9CFF]/20 to-[#7C9CFF]/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <span class="text-3xl">🤟</span>
+                        </div>
+                        <h3 class="font-heading text-lg mb-2 text-gray-800 dark:text-gray-100">Sign Language</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Learn ASL through fun interactive cards and animated guides</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="feature-card glass-card p-6 rounded-3xl reveal-up group hover:scale-[1.03] transition-all duration-400 cursor-pointer" style="--accent: #B794F6; animation-delay: 0.1s;">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#B794F6]/20 to-[#B794F6]/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <span class="text-3xl">💬</span>
+                        </div>
+                        <h3 class="font-heading text-lg mb-2 text-gray-800 dark:text-gray-100">Speak & Be Heard</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Turn your words into voice with magical text-to-speech tools</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="feature-card glass-card p-6 rounded-3xl reveal-up group hover:scale-[1.03] transition-all duration-400 cursor-pointer" style="--accent: #68D8A6; animation-delay: 0.2s;">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#68D8A6]/20 to-[#68D8A6]/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <span class="text-3xl">😊</span>
+                        </div>
+                        <h3 class="font-heading text-lg mb-2 text-gray-800 dark:text-gray-100">Express Feelings</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Share your emotions with a beautiful interactive feeling wheel</p>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div class="feature-card glass-card p-6 rounded-3xl reveal-up group hover:scale-[1.03] transition-all duration-400 cursor-pointer" style="--accent: #FFE066; animation-delay: 0.3s;">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#FFE066]/20 to-[#FFE066]/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <span class="text-3xl">📖</span>
+                        </div>
+                        <h3 class="font-heading text-lg mb-2 text-gray-800 dark:text-gray-100">Visual Stories</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Enjoy magical animated stories told through beautiful visuals</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sign Language Section -->
+        <section id="signlanguage" class="relative py-20 md:py-28 px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-14 reveal-up">
+                    <span class="inline-block px-4 py-1.5 rounded-full text-sm font-bold glass-badge text-[#7C9CFF] dark:text-[#A8D8EA] mb-3">🤟 Learn</span>
+                    <h2 class="font-heading text-3xl md:text-5xl bg-gradient-to-r from-[#7C9CFF] to-[#68D8A6] bg-clip-text text-transparent mb-3">Sign Language</h2>
+                    <p class="text-gray-500 dark:text-gray-400 max-w-lg mx-auto">Tap any card to learn how to sign it! ✨</p>
+                </div>
+                <div id="signGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 md:gap-5">
+                    <!-- Cards populated by JS -->
+                </div>
+                <!-- Sign Detail Modal -->
+                <div id="signModal" class="fixed inset-0 z-[70] flex items-center justify-center p-4 pointer-events-none opacity-0 transition-all duration-300">
+                    <div class="absolute inset-0 bg-black/30 backdrop-blur-sm" id="signModalOverlay"></div>
+                    <div class="relative glass-card-heavy rounded-3xl p-8 max-w-sm w-full text-center transform scale-90 transition-transform duration-300" id="signModalContent">
+                        <button id="signModalClose" class="absolute top-4 right-4 p-2 rounded-full glass-icon-btn">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                        <div id="signModalEmoji" class="text-6xl mb-4"></div>
+                        <h3 id="signModalWord" class="font-heading text-2xl mb-2 text-gray-800 dark:text-gray-100"></h3>
+                        <p id="signModalDesc" class="text-gray-500 dark:text-gray-400 mb-6"></p>
+                        <div id="signModalVisual" class="w-full h-32 rounded-2xl glass-card flex items-center justify-center text-5xl mb-4"></div>
+                        <p class="text-xs text-gray-400 dark:text-gray-500">Tap anywhere to close</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Express Section -->
+        <section id="express" class="relative py-20 md:py-28 px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-14 reveal-up">
+                    <span class="inline-block px-4 py-1.5 rounded-full text-sm font-bold glass-badge text-[#FFB5A7] dark:text-[#FFD3B6] mb-3">💬 Express</span>
+                    <h2 class="font-heading text-3xl md:text-5xl bg-gradient-to-r from-[#FFB5A7] via-[#FFE066] to-[#68D8A6] bg-clip-text text-transparent mb-3">Speak Your Heart</h2>
+                    <p class="text-gray-500 dark:text-gray-400 max-w-lg mx-auto">How are you feeling? Choose an emotion or type what you want to say! 💛</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Emotion Wheel -->
+                    <div class="glass-card p-6 md:p-8 rounded-3xl reveal-up">
+                        <h3 class="font-heading text-xl mb-6 text-gray-800 dark:text-gray-100">How do you feel?</h3>
+                        <div id="emotionGrid" class="grid grid-cols-4 gap-3">
+                            <!-- Populated by JS -->
+                        </div>
+                        <div id="emotionDisplay" class="mt-6 p-4 rounded-2xl glass-card text-center transition-all duration-500 opacity-0">
+                            <span id="emotionDisplayEmoji" class="text-4xl block mb-2"></span>
+                            <p id="emotionDisplayText" class="font-heading text-lg text-gray-700 dark:text-gray-200"></p>
+                            <p id="emotionDisplayMsg" class="text-sm text-gray-500 dark:text-gray-400 mt-1"></p>
+                        </div>
+                    </div>
+
+                    <!-- Speak Section -->
+                    <div class="glass-card p-6 md:p-8 rounded-3xl reveal-up">
+                        <h3 class="font-heading text-xl mb-6 text-gray-800 dark:text-gray-100">Say something! 🔊</h3>
+                        <div class="grid grid-cols-2 gap-3 mb-5" id="phraseGrid">
+                            <!-- Populated by JS -->
+                        </div>
+                        <div class="flex gap-3 mt-4">
+                            <input type="text" id="customPhrase" placeholder="Type your own words..." class="flex-1 px-5 py-3 rounded-2xl glass-card text-gray-700 dark:text-gray-200 placeholder-gray-400 dark:placeholder-gray-500 outline-none focus:ring-2 focus:ring-[#B794F6]/50 transition-all">
+                            <button id="speakCustomBtn" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#7C9CFF] to-[#B794F6] text-white font-bold hover:scale-105 transition-transform duration-300 flex items-center gap-2">
+                                <i data-lucide="mic" class="w-5 h-5"></i> Speak
+                            </button>
+                        </div>
+                        <!-- Wave Visualizer -->
+                        <div id="waveVisualizer" class="mt-5 flex items-end justify-center gap-1 h-16 opacity-0 transition-opacity duration-500">
+                            <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stories Section -->
+        <section id="stories" class="relative py-20 md:py-28 px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-14 reveal-up">
+                    <span class="inline-block px-4 py-1.5 rounded-full text-sm font-bold glass-badge text-[#FFE066] dark:text-[#FFE066] mb-3">📖 Stories</span>
+                    <h2 class="font-heading text-3xl md:text-5xl bg-gradient-to-r from-[#FFE066] to-[#FFB5A7] bg-clip-text text-transparent mb-3">Visual Storybooks</h2>
+                    <p class="text-gray-500 dark:text-gray-400 max-w-lg mx-auto">Beautiful stories told through pictures, animation, and wonder ✨</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6" id="storyGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="relative py-20 md:py-28 px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="mb-14 reveal-up">
+                    <span class="inline-block px-4 py-1.5 rounded-full text-sm font-bold glass-badge text-[#68D8A6] dark:text-[#A8E6CF] mb-3">🏆 Achievements</span>
+                    <h2 class="font-heading text-3xl md:text-5xl bg-gradient-to-r from-[#68D8A6] to-[#7C9CFF] bg-clip-text text-transparent mb-3">Your Badges</h2>
+                    <p class="text-gray-500 dark:text-gray-400 max-w-lg mx-auto">Keep learning to earn more shiny badges!</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-4 md:gap-6 reveal-up" id="badgeGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative py-12 px-4 border-t border-white/10 dark:border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-2 mb-2">
+                        <span class="text-xl">✨</span>
+                        <span class="font-heading text-lg bg-gradient-to-r from-[#7C9CFF] to-[#B794F6] bg-clip-text text-transparent">EchoLand</span>
+                    </div>
+                    <p class="text-sm text-gray-400 dark:text-gray-500">A safe magical place for every child to shine</p>
+                </div>
+                <div class="flex items-center gap-6 text-sm text-gray-400 dark:text-gray-500">
+                    <a href="#" class="hover:text-[#7C9CFF] transition-colors">About</a>
+                    <a href="#" class="hover:text-[#7C9CFF] transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-[#7C9CFF] transition-colors">Contact</a>
+                    <a href="#" class="hover:text-[#7C9CFF] transition-colors">Help</a>
+                </div>
+                <p class="text-xs text-gray-400 dark:text-gray-600">Made with 💜 for every child</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button id="backToTop" class="fixed bottom-6 right-6 z-40 p-3 rounded-full glass-card shadow-lg hover:scale-110 transition-all duration-300 opacity-0 pointer-events-none">
+        <i data-lucide="chevron-up" class="w-5 h-5"></i>
+    </button>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js"></script>
+</body>
+</html>
